@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book - Your Personal Recipe Collection</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-content">
+            <h1>📖 Recipe Book</h1>
+            <p class="header-subtitle">Your Personal Recipe Collection</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-section="home">
+                    <span class="icon">🏠</span>
+                    <span>Home</span>
+                </button>
+                <button class="nav-btn" data-section="add-recipe">
+                    <span class="icon">➕</span>
+                    <span>Add Recipe</span>
+                </button>
+                <button class="nav-btn" data-section="my-recipes">
+                    <span class="icon">📚</span>
+                    <span>My Recipes</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="home-content">
+                    <h2>Welcome to Your Recipe Book</h2>
+                    <p>Organize and manage all your favorite recipes in one place. Add new recipes, search by ingredients, and access them anytime!</p>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">➕</div>
+                            <h3>Add Recipes</h3>
+                            <p>Easily add your favorite recipes with ingredients and instructions.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔍</div>
+                            <h3>Search & Filter</h3>
+                            <p>Find recipes quickly using our powerful search functionality.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">💾</div>
+                            <h3>Save Locally</h3>
+                            <p>All your recipes are saved locally in your browser.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Recipe Section -->
+            <section id="add-recipe" class="section">
+                <div class="form-container">
+                    <h2>Add a New Recipe</h2>
+                    <form id="recipeForm" class="recipe-form">
+                        <!-- Recipe Name -->
+                        <div class="form-group">
+                            <label for="recipeName">Recipe Name *</label>
+                            <input 
+                                type="text" 
+                                id="recipeName" 
+                                name="recipeName" 
+                                placeholder="e.g., Chocolate Chip Cookies" 
+                                required
+                            >
+                            <span class="error-msg" id="nameError"></span>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <select id="category" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="Appetizer">Appetizer</option>
+                                <option value="Main Course">Main Course</option>
+                                <option value="Dessert">Dessert</option>
+                                <option value="Beverage">Beverage</option>
+                                <option value="Breakfast">Breakfast</option>
+                                <option value="Soup">Soup</option>
+                                <option value="Salad">Salad</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="error-msg" id="categoryError"></span>
+                        </div>
+
+                        <!-- Ingredients -->
+                        <div class="form-group">
+                            <label for="ingredients">Ingredients *</label>
+                            <textarea 
+                                id="ingredients" 
+                                name="ingredients" 
+                                placeholder="Enter each ingredient on a new line&#10;e.g.:&#10;2 cups flour&#10;1 cup sugar&#10;3 eggs" 
+                                rows="6"
+                                required
+                            ></textarea>
+                            <small>Enter each ingredient on a separate line</small>
+                            <span class="error-msg" id="ingredientsError"></span>
+                        </div>
+
+                        <!-- Preparation Steps -->
+                        <div class="form-group">
+                            <label for="steps">Preparation Steps *</label>
+                            <textarea 
+                                id="steps" 
+                                name="steps" 
+                                placeholder="Enter each step on a new line&#10;e.g.:&#10;1. Preheat oven to 350°F&#10;2. Mix dry ingredients&#10;3. Add wet ingredients" 
+                                rows="6"
+                                required
+                            ></textarea>
+                            <small>Enter each step on a separate line</small>
+                            <span class="error-msg" id="stepsError"></span>
+                        </div>
+
+                        <!-- Cook Time -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prepTime">Prep Time (minutes) *</label>
+                                <input 
+                                    type="number" 
+                                    id="prepTime" 
+                                    name="prepTime" 
+                                    min="0" 
+                                    placeholder="15"
+                                    required
+                                >
+                                <span class="error-msg" id="prepTimeError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="cookTime">Cook Time (minutes) *</label>
+                                <input 
+                                    type="number" 
+                                    id="cookTime" 
+                                    name="cookTime" 
+                                    min="0" 
+                                    placeholder="30"
+                                    required
+                                >
+                                <span class="error-msg" id="cookTimeError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="servings">Servings *</label>
+                                <input 
+                                    type="number" 
+                                    id="servings" 
+                                    name="servings" 
+                                    min="1" 
+                                    placeholder="4"
+                                    required
+                                >
+                                <span class="error-msg" id="servingsError"></span>
+                            </div>
+                        </div>
+
+                        <!-- Image Upload -->
+                        <div class="form-group">
+                            <label for="recipeImage">Recipe Image</label>
+                            <div class="image-upload">
+                                <input 
+                                    type="file" 
+                                    id="recipeImage" 
+                                    name="recipeImage" 
+                                    accept="image/*"
+                                >
+                                <label for="recipeImage" class="upload-label">
+                                    <span class="upload-icon">📷</span>
+                                    <span class="upload-text">Click to upload or drag and drop</span>
+                                </label>
+                                <div id="imagePreview" class="image-preview"></div>
+                            </div>
+                            <span class="error-msg" id="imageError"></span>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="form-group">
+                            <label for="notes">Notes</label>
+                            <textarea 
+                                id="notes" 
+                                name="notes" 
+                                placeholder="Add any additional notes or tips for this recipe..." 
+                                rows="4"
+                            ></textarea>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-primary">Add Recipe</button>
+                            <button type="reset" class="btn btn-secondary">Clear Form</button>
+                        </div>
+
+                        <!-- Success Message -->
+                        <div id="successMessage" class="success-msg" style="display: none;">
+                            ✓ Recipe added successfully!
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- My Recipes Section -->
+            <section id="my-recipes" class="section">
+                <div class="recipes-container">
+                    <div class="recipes-header">
+                        <h2>My Recipes</h2>
+                        <div class="search-box">
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                placeholder="🔍 Search recipes by name or ingredients..."
+                                class="search-input"
+                            >
+                            <button id="clearSearch" class="btn-clear">✕</button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Options -->
+                    <div class="filter-section">
+                        <button class="filter-btn active" data-filter="All">All Recipes</button>
+                        <button class="filter-btn" data-filter="Appetizer">Appetizer</button>
+                        <button class="filter-btn" data-filter="Main Course">Main Course</button>
+                        <button class="filter-btn" data-filter="Dessert">Dessert</button>
+                        <button class="filter-btn" data-filter="Beverage">Beverage</button>
+                        <button class="filter-btn" data-filter="Breakfast">Breakfast</button>
+                        <button class="filter-btn" data-filter="Soup">Soup</button>
+                        <button class="filter-btn" data-filter="Salad">Salad</button>
+                    </div>
+
+                    <!-- Recipes Grid -->
+                    <div id="recipesGrid" class="recipes-grid">
+                        <!-- Recipes will be dynamically added here -->
+                        <div class="empty-state">
+                            <div class="empty-icon">📭</div>
+                            <h3>No recipes yet</h3>
+                            <p>Start by adding your first recipe using the "Add Recipe" section.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div id="modalBody" class="modal-body">
+                <!-- Recipe details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>
